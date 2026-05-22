@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CampusConnect - Events List</title>
+<link href="style.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+<header>
+<h1>Upcoming Events</h1>
+<nav>
+<center>
+<a href="index.html">Home</a> | 
+<a href="events.html">Events</a> | 
+<a href="register.html">Register</a> | 
+<a href="contact.html">Contact Us</a>
+</center>
+</nav>
+</header>
+<section>
+<h2>Search Events</h2>
+<input type="text" id="eventSearch" onkeyup="filterEvents()" placeholder="Search by name..." style="width: 100%; padding: 10px; margin-bottom: 20px;">
+<table>
+<thead>
+<tr>
+<th>Event Title</th>
+<th>Date</th>
+<th>Description</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr id="row-ai">
+<td id="title-ai">AI Workshop</td>
+<td>Oct 20, 2026</td>
+<td>Intro to Artificial Intelligence.</td>
+<td>
+<button onclick="toggleDetails('info-ai')">View Details</button>
+<div id="info-ai" style="display: none; margin-top: 10px; background: #eee; padding: 5px;">
+Location: IT Building Hall A. Time: 10:00 AM.
+</div>
+<br>
+<br>
+<button id="like-ai" onclick="toggleLike('like-ai')" style="background-color: #ccc;">❤ Like</button>
+<a href="register.html"><button>Go Register</button></a>
+</td>
+</tr>
+<tr id="row-web">
+<td id="title-web">Web Coding Night</td>
+<td>Nov 05, 2026</td>
+<td>Practice HTML & CSS skills.</td>
+<td>
+<button onclick="toggleDetails('info-web')">View Details</button>
+<div id="info-web" style="display: none; margin-top: 10px; background: #eee; padding: 5px;">
+Location: Computer Lab 03. Time: 04:00 PM.
+</div>
+<br>
+<br>
+<button id="like-web" onclick="toggleLike('like-web')" style="background-color: #ccc;">❤ Like</button>
+<a href="register.html"><button>Go Register</button></a>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<script>
+
+function toggleDetails(infoId) {
+var details = document.getElementById(infoId);
+if (details.style.display === "none") {
+details.style.display = "block";
+} else {
+details.style.display = "none";
+}
+}
+
+function toggleLike(buttonId) {
+var btn = document.getElementById(buttonId);
+if (btn.style.backgroundColor === "red") {
+btn.style.backgroundColor = "#ccc"; 
+} else {
+btn.style.backgroundColor = "red";
+}
+}
+
+function filterEvents() {
+var input = document.getElementById("eventSearch").value.toLowerCase();
+
+var title1 = document.getElementById("title-ai").innerHTML.toLowerCase();
+if (title1.indexOf(input) > -1) {
+document.getElementById("row-ai").style.display = ""; 
+} else {
+document.getElementById("row-ai").style.display = "none";
+}
+
+var title2 = document.getElementById("title-web").innerHTML.toLowerCase();
+if (title2.indexOf(input) > -1) {
+document.getElementById("row-web").style.display = ""; 
+} else {
+document.getElementById("row-web").style.display = "none"; 
+}
+}
+</script>
+</body>
+</html>
